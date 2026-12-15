@@ -2,6 +2,8 @@ package ru.khasanov;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.khasanov.http.Response;
+import ru.khasanov.http.StatusCode;
 import ru.khasanov.http.handlers.RequestHandler;
 import ru.khasanov.http.handlers.StaticRequestHandler;
 import ru.khasanov.settings.Settings;
@@ -60,9 +62,17 @@ public class Server {
             handler = new ClientSocketHandler(selectionKey);
             selectionKey.attach(handler);
         }
-        if (!handler.read()) {
-            close(selectionKey);
-            return;
+        switch (handler.read()) {
+            case CLOSED:
+                close(selectionKey);
+                return;
+            case INCOMPLETE:
+                return;
+            case INVALID:
+                handler.respond(new Response(StatusCode._400));
+                return;
+            case COMPLETE:
+                break;
         }
         selectionKey.interestOps(0);
         final ClientSocketHandler finalHandler = handler;
