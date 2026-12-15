@@ -21,7 +21,7 @@ public class ClientSocketHandler {
     private final SelectionKey selectionKey;
     private SocketChannel clientSocketChannel;
     private ByteBuffer byteBuffer = ByteBuffer.allocate(BUFFER_SIZE);
-    private ByteBuffer responseBytes;
+    private volatile ByteBuffer responseBytes;
     private ByteArrayOutputStream requestByteArrayOutputStream = new ByteArrayOutputStream();
 
     public ClientSocketHandler(SelectionKey selectionKey) {

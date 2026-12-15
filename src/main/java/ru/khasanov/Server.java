@@ -64,6 +64,7 @@ public class Server {
             close(selectionKey);
             return;
         }
+        selectionKey.interestOps(0);
         final ClientSocketHandler finalHandler = handler;
         executor.submit(new Runnable() {
             @Override
